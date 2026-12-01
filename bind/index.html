@@ -14,7 +14,12 @@
   .card{flex:1;display:flex;flex-direction:column;background:var(--paper);border-radius:14px;padding:28px 22px;box-shadow:0 2px 10px rgba(65,49,64,.08)}
   .logo{display:block;width:180px;margin:0 auto 14px}
   h1{font-size:22px;text-align:center;margin:0 0 8px;letter-spacing:2px}
-  .lead{font-size:15px;color:var(--grey);margin:0 0 20px}
+  .lead{font-size:15px;color:var(--grey);margin:0 0 14px}
+  .lead .pts{color:var(--gold)}
+  .points{background:var(--cream);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;margin:0 0 20px;font-size:13px;color:var(--grey)}
+  .points b{color:var(--purple);font-size:14px}
+  .points ul{margin:4px 0 0;padding-left:18px}
+  .points a{color:var(--purple)}
   label{display:block;font-weight:bold;font-size:15px;margin-bottom:16px}
   label span{color:var(--red)}
   input[type=tel],input[type=text]{display:block;width:100%;margin-top:6px;padding:12px 14px;font-size:17px;border:1.5px solid #D9CFC0;border-radius:10px;background:#fff;color:var(--purple)}
@@ -40,7 +45,15 @@
   <div class="card">
     <img class="logo" src="../assets/logo.png" alt="庄稼狼">
     <h1>LINE 會員綁定</h1>
-    <p class="lead">填上您官網訂購時的電話，之後的老狼客優惠、早鳥通知，都會優先傳到您的Line，不用再找連結囉！</p>
+    <p class="lead">填上您官網訂購時的電話，綁定送 <b class="pts">50 點</b>官網會員點數！之後的老狼客優惠、早鳥通知，都會優先傳到您的 LINE，不用再找連結囉！</p>
+    <div class="points">
+      <b>50 點怎麼拿</b>
+      <ul>
+        <li>點數會在次月底前，發到同一支電話的官網會員帳號，下次訂購可以折抵。</li>
+        <li>還沒註冊官網會員的，請先到<a href="https://www.yoasogood.com" target="_blank" rel="noopener">官網</a>用同一支電話註冊。</li>
+        <li>綁定 LINE、填滿意度問卷各送 50 點，兩項都做共 100 點。</li>
+      </ul>
+    </div>
 
     <p id="status" class="status">載入中…</p>
 
@@ -53,7 +66,7 @@
       </label>
       <label class="chk">
         <input id="agree" type="checkbox">
-        <span>我同意庄稼狼用這支電話對照我的訂購紀錄，並透過 LINE 傳送優惠與活動通知，不做其他用途。</span>
+        <span>我同意庄稼狼用這支電話對照我的訂購紀錄，並透過 LINE 傳送優惠與活動通知，不做其他用途。您可隨時封鎖官方帳號停止接收，或聯繫我們查詢、刪除綁定資料。</span>
       </label>
       <button id="submit" type="submit">送出綁定</button>
       <p id="msg" class="msg" role="status"></p>
@@ -63,6 +76,7 @@
       <img class="wolf" src="../assets/wolf.png" alt="庄稼狼">
       <h1>狼客綁定完成</h1>
       <p id="doneNote" class="note"></p>
+      <p class="note">50 點會在次月底前發到同電話的官網會員帳號。</p>
       <button id="close" type="button">回到對話</button>
       <a id="rebind" class="rebind" href="#" hidden>電話換了？重新綁定</a>
     </div>
