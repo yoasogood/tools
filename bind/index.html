@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>庄稼狼｜LINE 會員綁定</title>
+<title>庄稼狼｜加入狼客</title>
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
   :root{--purple:#413140;--gold:#B0814A;--olive:#6B7A3A;--cream:#F6F0E2;--paper:#FFFDF8;--grey:#6E6270;--red:#B23A2E}
@@ -14,27 +14,25 @@
   .card{flex:1;display:flex;flex-direction:column;background:var(--paper);border-radius:14px;padding:28px 22px;box-shadow:0 2px 10px rgba(65,49,64,.08)}
   .logo{display:block;width:180px;margin:0 auto 14px}
   h1{font-size:22px;text-align:center;margin:0 0 8px;letter-spacing:2px}
-  .lead{font-size:15px;color:var(--grey);margin:0 0 14px}
-  .lead .pts{color:var(--gold)}
-  .points{background:var(--cream);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;margin:0 0 20px;font-size:13px;color:var(--grey)}
-  .points b{color:var(--purple);font-size:14px}
-  .points ul{margin:4px 0 0;padding-left:18px}
-  .points a{color:var(--purple)}
+  .lead{font-size:15px;color:var(--grey);margin:0 0 18px;text-align:center}
+  .lead b{color:var(--gold)}
+  .hello{text-align:center;font-size:16px;margin:0 0 18px}
   label{display:block;font-weight:bold;font-size:15px;margin-bottom:16px}
   label span{color:var(--red)}
-  input[type=tel],input[type=text]{display:block;width:100%;margin-top:6px;padding:12px 14px;font-size:17px;border:1.5px solid #D9CFC0;border-radius:10px;background:#fff;color:var(--purple)}
+  input[type=tel]{display:block;width:100%;margin-top:6px;padding:12px 14px;font-size:17px;border:1.5px solid #D9CFC0;border-radius:10px;background:#fff;color:var(--purple)}
   input:focus{outline:none;border-color:var(--purple)}
-  .chk{display:flex;gap:10px;align-items:flex-start;font-weight:normal;font-size:14px;color:var(--grey)}
-  .chk span{color:var(--grey)}
-  .chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--purple)}
+  .hint{font-size:13px;color:var(--grey);font-weight:normal;margin:4px 0 0}
   button{display:block;width:100%;padding:14px;font-size:17px;font-weight:bold;color:#fff;background:var(--purple);border:0;border-radius:28px;cursor:pointer}
   button:disabled{opacity:.5}
+  button.second{background:transparent;color:var(--grey);font-weight:normal;font-size:15px;margin-top:10px}
+  .agree{font-size:12px;color:var(--grey);margin:12px 0 0}
+  .more{display:inline-block;margin:0 0 16px;font-size:14px;color:var(--grey);text-decoration:underline}
   .msg{min-height:1.6em;margin:12px 0 0;font-size:14px;text-align:center;color:var(--red)}
   .done{text-align:center;margin:auto 0;padding:8px 0 16px}
-  .done .wolf{display:block;width:104px;margin:28px auto 22px}
-  .done p{color:var(--grey)}
-  .done button{background:var(--olive);margin-top:44px}
-  .done .note{font-size:14px;color:var(--grey);margin:6px 0 0;min-height:1.4em}
+  .done .wolf{display:block;width:104px;margin:20px auto 18px}
+  .done p{color:var(--grey);margin:6px 0}
+  .done .go{background:#06C755;margin-top:28px}
+  .done .go-note{font-size:13px;margin-top:8px}
   .rebind{display:inline-block;margin-top:16px;font-size:13px;color:var(--grey);text-decoration:underline}
   .status{text-align:center;color:var(--grey)}
   footer{text-align:center;font-size:12px;color:#9A8E98;margin-top:12px}
@@ -44,42 +42,35 @@
 <main>
   <div class="card">
     <img class="logo" src="../assets/logo.png" alt="庄稼狼">
-    <h1>LINE 會員綁定</h1>
-    <p class="lead">填上您官網訂購時的電話，綁定送 <b class="pts">50 點</b>官網會員點數！之後的老狼客優惠、早鳥通知，都會優先傳到您的 LINE，不用再找連結囉！</p>
-    <div class="points">
-      <b>50 點怎麼拿</b>
-      <ul>
-        <li>點數會發到同一支電話的官網會員帳號，下次訂購可以折抵。</li>
-        <li>還沒註冊官網會員的，請先到<a href="https://www.yoasogood.com" target="_blank" rel="noopener">官網</a>用同一支電話註冊。</li>
-        <li>綁定 LINE、填滿意度問卷各送 50 點，兩項都做共 100 點。</li>
-        <li>用 LINE 登入官網，跟這裡的綁定是兩回事。要在這頁填訂購時用的電話送出，才算綁定；50 點會發到同一支電話的官網會員帳號。</li>
-      </ul>
-    </div>
 
     <p id="status" class="status">載入中…</p>
 
     <form id="form" hidden novalidate>
-      <label>訂購電話 <span>*</span>
-        <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="例如 0912345678" maxlength="15">
-      </label>
-      <label>訂購人姓名（選填）
-        <input id="name" type="text" maxlength="20" autocomplete="name" placeholder="方便我們對照訂單">
-      </label>
-      <label class="chk">
-        <input id="agree" type="checkbox">
-        <span>我同意庄稼狼用這支電話對照我的訂購紀錄，並透過 LINE 傳送優惠與活動通知，不做其他用途。您可隨時封鎖官方帳號停止接收，或聯繫我們查詢、刪除綁定資料。</span>
-      </label>
-      <button id="submit" type="submit">送出綁定</button>
+      <h1>加入狼客</h1>
+      <p class="lead">一鍵綁定送 <b>50 點</b>官網會員點數，開賣和優惠也會用 LINE 通知你。</p>
+      <p id="hello" class="hello"></p>
+
+      <div id="phoneBox" hidden>
+        <label>訂購電話 <span id="req">*</span>
+          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="例如 0912345678" maxlength="15">
+          <p id="phoneHint" class="hint">用來對到你的官網會員和訂購紀錄。</p>
+        </label>
+      </div>
+      <a id="addPhone" class="more" href="#" hidden>在賣貨便或現場買過？加填訂購電話</a>
+
+      <button id="submit" type="submit">確認綁定</button>
+      <p class="agree">按下確認，表示你同意庄稼狼農產使用你的 LINE 名稱、LINE 使用者識別碼、Email，以及你填的電話（選填），用來對照官網會員與訂購紀錄、發放會員點數，並透過 LINE 傳送開賣、優惠與活動通知。資料存放在庄稼狼使用的 Google 雲端試算表，只由庄稼狼使用，不提供給其他人，保存到你請我們刪除為止。你可以隨時在聊天室留言，查詢、更正、停止使用或刪除你的資料；封鎖官方帳號就不會再收到通知。不填電話，就對不到賣貨便和現場的訂購紀錄。</p>
       <p id="msg" class="msg" role="status"></p>
     </form>
 
     <div id="done" class="done" hidden>
       <img class="wolf" src="../assets/wolf.png" alt="庄稼狼">
       <h1>狼客綁定完成</h1>
-      <p id="doneNote" class="note"></p>
-      <p class="note">50 點會發到同電話的官網會員帳號。</p>
-      <button id="close" type="button">回到對話</button>
-      <a id="rebind" class="rebind" href="#" hidden>電話換了？重新綁定</a>
+      <p>綁定送的 50 點，會在核對官網會員資料後加進你的帳號。</p>
+      <button id="goShop" class="go" type="button">用 LINE 一鍵登入官網</button>
+      <p class="go-note">還不是官網會員的，也能用 LINE 註冊。</p>
+      <button id="close" class="second" type="button">回到對話</button>
+      <a id="rebind" class="rebind" href="#" hidden>電話換了？更新資料</a>
     </div>
   </div>
   <footer>庄稼狼農產｜台南麻豆</footer>
@@ -89,22 +80,32 @@
   // 這兩個值都不是密碼，放在公開網頁上沒有安全疑慮
   const LIFF_ID = "2012687347-qRK59bry";
   const API_URL = "https://script.google.com/macros/s/AKfycbzxUK2cqFaRCU4r_-_dlRz97OswA2JE3Ei0nMWdWnqjN5_L0CiR6bwK8ppF_65SsMxN/exec";
+  const SHOP_LOGIN = "https://www.yoasogood.com/login";
+  const CONSENT_VER = "20261210"; // 改同意文字時一起改這個版本號
 
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const source = (params.get("src") || "direct").replace(/[^\w-]/g, "").slice(0, 30);
-  const preview = params.get("preview") === "1" || params.get("preview") === "done";
+  const preview = params.get("preview"); // 1＝有 Email、nomail＝沒 Email、done＝完成畫面
 
   const normPhone = (v) => v.replace(/[^\d]/g, "");
   const validPhone = (p) => /^09\d{8}$/.test(p) || /^0[2-8]\d{7,8}$/.test(p);
   const say = (t) => { $("msg").textContent = t; };
+  let needPhone = false;
 
-  function showForm() {
+  function showForm(name, hasEmail) {
+    needPhone = !hasEmail;
     $("status").hidden = true; $("done").hidden = true; $("form").hidden = false;
+    $("hello").textContent = name ? name + "，你好" : "";
+    $("phoneBox").hidden = !needPhone;
+    $("addPhone").hidden = needPhone;
+    $("req").hidden = !needPhone;
+    $("phoneHint").textContent = needPhone
+      ? "你的 LINE 沒有登記 Email，請填訂購電話，用來對到官網會員。"
+      : "填了也能對到賣貨便、現場的訂購紀錄（選填）。";
   }
-  function showDone(last4, already) {
+  function showDone(already) {
     $("status").hidden = true; $("form").hidden = true; $("done").hidden = false;
-    $("doneNote").textContent = last4 ? (already ? "已綁定電話末四碼 " : "綁定電話末四碼 ") + last4 : "";
     $("rebind").hidden = !already;
   }
   async function api(payload) {
@@ -117,7 +118,7 @@
   }
 
   async function start() {
-    if (preview) { params.get("preview") === "done" ? showDone("5678", true) : showForm(); return; }
+    if (preview) { preview === "done" ? showDone(true) : showForm("小明", preview !== "nomail"); return; }
     try {
       await liff.init({ liffId: LIFF_ID });
       if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
@@ -125,47 +126,48 @@
       $("status").textContent = "頁面載入失敗，請從庄稼狼的 LINE 官方帳號重新開啟。";
       return;
     }
-    // 已經綁定過的客人，直接顯示完成畫面
-    try {
-      const r = await api({ action: "check", idToken: liff.getIDToken() });
-      if (r.ok && r.bound) { showDone(r.last4, true); return; }
-    } catch (e) {}
-    showForm();
+    let r = {};
+    try { r = await api({ action: "check", idToken: liff.getIDToken() }); } catch (e) {}
+    if (r.ok && r.bound) { showDone(true); return; }
+    showForm(r.name || "", !!r.hasEmail);
   }
 
-  $("rebind").addEventListener("click", (ev) => { ev.preventDefault(); showForm(); });
+  $("addPhone").addEventListener("click", (ev) => { ev.preventDefault(); $("phoneBox").hidden = false; $("addPhone").hidden = true; $("phone").focus(); });
+  $("rebind").addEventListener("click", (ev) => { ev.preventDefault(); showForm("", false); needPhone = true; });
 
   $("form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const phone = normPhone($("phone").value);
-    if (!validPhone(phone)) { say("電話格式好像不對，請再確認一次（例如 0912345678）"); return; }
-    if (!$("agree").checked) { say("請先勾選同意，才能完成綁定"); return; }
-    if (preview) { showDone(phone.slice(-4), false); return; }
+    if (phone && !validPhone(phone)) { say("電話格式好像不對，請再確認一次（例如 0912345678）"); return; }
+    if (needPhone && !phone) { say("請填訂購電話"); return; }
+    if (preview) { showDone(false); return; }
 
     $("submit").disabled = true;
     say("送出中…");
     try {
-      const data = await api({
-        idToken: liff.getIDToken(),
-        phone,
-        name: $("name").value.trim().slice(0, 20),
-        source
-      });
-      if (!data.ok) throw new Error(data.error || "failed");
-
-      // 在聊天室留下一句紀錄，方便一對一聊天時辨識客人
+      const data = await api({ idToken: liff.getIDToken(), phone, source, consent: CONSENT_VER });
+      if (!data.ok) {
+        if (data.error === "phone") { needPhone = true; showForm("", false); say("請填訂購電話"); $("submit").disabled = false; return; }
+        throw new Error(data.error || "failed");
+      }
+      // 這句會讓 OA Plus 自動貼「已綁定」標籤，開頭的「會員綁定完成」不要改
       if (liff.isInClient()) {
-        try { await liff.sendMessages([{ type: "text", text: "會員綁定完成（末四碼 " + phone.slice(-4) + "）" }]); } catch (e) {}
+        const tail = phone ? "（末四碼 " + phone.slice(-4) + "）" : "";
+        try { await liff.sendMessages([{ type: "text", text: "會員綁定完成" + tail }]); } catch (e) {}
       }
       $("submit").disabled = false;
       say("");
-      showDone(phone.slice(-4), false);
+      showDone(false);
     } catch (e) {
       say("送出失敗，請稍後再試，或直接在聊天室留言給我們。");
       $("submit").disabled = false;
     }
   });
 
+  $("goShop").addEventListener("click", () => {
+    if (!preview && liff.isInClient()) liff.openWindow({ url: SHOP_LOGIN, external: false });
+    else location.href = SHOP_LOGIN;
+  });
   $("close").addEventListener("click", () => {
     if (!preview && liff.isInClient()) liff.closeWindow(); else history.back();
   });
