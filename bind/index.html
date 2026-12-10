@@ -108,28 +108,44 @@
     $("status").hidden = true; $("form").hidden = true; $("done").hidden = false;
     $("rebind").hidden = !already;
   }
-  async function api(payload) {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
-    return res.json();
+  // 有時間上限的請求：Google 回太慢就放棄，不讓畫面卡在「載入中」
+  async function api(payload, ms) {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), ms || 15000);
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        signal: ctl.signal
+      });
+      return await res.json();
+    } finally { clearTimeout(t); }
   }
+  const timeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
+  const BOUND_KEY = "zjl_bound";
+  const remember = () => { try { localStorage.setItem(BOUND_KEY, "1"); } catch (e) {} };
+  const remembered = () => { try { return localStorage.getItem(BOUND_KEY) === "1"; } catch (e) { return false; } };
 
   async function start() {
     if (preview) { preview === "done" ? showDone(true) : showForm("小明", preview !== "nomail"); return; }
+    // 這支手機綁過，先直接顯示完成畫面，背後再確認（順便補記 Email）
+    const fast = remembered();
+    if (fast) showDone(true);
     try {
-      await liff.init({ liffId: LIFF_ID });
+      await timeout(liff.init({ liffId: LIFF_ID }), 10000);
       if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
     } catch (e) {
-      $("status").textContent = "頁面載入失敗，請從庄稼狼的 LINE 官方帳號重新開啟。";
+      if (!fast) $("status").textContent = "頁面載入失敗，請關掉後從庄稼狼的 LINE 官方帳號重新開啟。";
       return;
     }
     let r = {};
-    try { r = await api({ action: "check", idToken: liff.getIDToken() }); } catch (e) {}
-    if (r.ok && r.bound) { showDone(true); return; }
-    showForm(r.name || "", !!r.hasEmail);
+    try { r = await api({ action: "check", idToken: liff.getIDToken() }, 8000); } catch (e) {}
+    if (r.ok && r.bound) { remember(); if (!fast) showDone(true); return; }
+    if (fast && !r.ok) return; // 查不到結果時維持完成畫面
+    try { localStorage.removeItem(BOUND_KEY); } catch (e) {}
+    // 查詢失敗或逾時也先給表單；送出時後端會再確認要不要填電話
+    showForm(r.name || "", r.ok ? !!r.hasEmail : true);
   }
 
   $("addPhone").addEventListener("click", (ev) => { ev.preventDefault(); $("phoneBox").hidden = false; $("addPhone").hidden = true; $("phone").focus(); });
@@ -157,6 +173,7 @@
       }
       $("submit").disabled = false;
       say("");
+      remember();
       showDone(false);
     } catch (e) {
       say("送出失敗，請稍後再試，或直接在聊天室留言給我們。");
